@@ -19,7 +19,7 @@
 
   /* Foto del hero (reemplazá por una imagen real) */
   --hero-image: url("https://www.moron.gob.ar/wp-content/uploads/Imagen-de-WhatsApp-2025-12-09-a-las-15.58.59_7d14681a.jpg");
-  --hero-overlay: rgba(240, 28, 36, .62);
+  --hero-overlay: rgba(240, 28, 36, .5);
   --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
 }
 
@@ -33,7 +33,7 @@ body{
   color: var(--text);
 }
 a{ color:inherit; text-decoration:none; }
-.container{ width:min(var(--max), 100% - 32px); margin:0 auto; }
+.container{ max-width:var(--max); padding:0 16px; margin:0 auto; }
 
 /* =========================================================
    Topbar (rojo pleno como el sitio)
@@ -381,7 +381,7 @@ a{ color:inherit; text-decoration:none; }
   box-shadow: 0 14px 28px rgba(0,0,0,.08);
 }
 .news-thumb{
-  height: 200px;
+  height: 180px;
   background-size: cover;
   background-position: center;
 }
