@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Municipio de Morón — Portal del Vecino</title>
+  <meta name="description" content="Trámites, turnos, pagos, reclamos y servicios del Municipio de Morón." />
+<link rel="stylesheet" href="moron-institucional.css">
+
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <div class="seal" aria-hidden="true"></div>
+        <div>
+          <h1>Municipio de Morón</h1>
+          <span>Portal del vecino</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="chip" href="#servicios">Servicios</a>
+        <a class="chip" href="#tramites">Trámites</a>
+        <a class="chip" href="#reclamos">Reclamos</a>
+        <a class="chip primary" href="#turnos">Sacar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-inner">
+            <div class="kicker">
+              <span class="pill ok">Atención: hoy 8:00–15:00</span>
+              <span class="pill">Recolección: normal</span>
+              <span class="pill">Última actualización: 10:30</span>
+            </div>
+
+            <div class="headline">
+              <h2>¿Qué necesitás hacer hoy?</h2>
+              <p>Buscá un trámite, sacá un turno, pagá una tasa o hacé un reclamo. Todo desde un solo lugar.</p>
+            </div>
+
+            <form class="search" action="#" method="get" role="search" aria-label="Buscador de trámites y servicios">
+              <input name="q" type="search" placeholder="Ej: ‘pagar tasa’, ‘turno pediatría’, ‘reclamo luminaria’" />
+              <button class="btn" type="submit">Buscar</button>
+            </form>
+
+            <div class="grid actions" id="tramites">
+              <a class="card" href="#">
+                <div class="row">
+                  <div class="icon" aria-hidden="true">🧾</div>
+                  <div class="meta">
+                    <strong>Trámites</strong>
+                    <small>Iniciá y seguí trámites online.</small>
+                  </div>
+                  <div class="arrow" aria-hidden="true">›</div>
+                </div>
+              </a>
+
+              <a class="card" href="#turnos" id="turnos">
+                <div class="row">
+                  <div class="icon" aria-hidden="true">📅</div>
+                  <div class="meta">
+                    <strong>Turnos</strong>
+                    <small>Salud, licencias, atención al vecino.</small>
+                  </div>
+                  <div class="arrow" aria-hidden="true">›</div>
+                </div>
+              </a>
+
+              <a class="card" href="#">
+                <div class="row">
+                  <div class="icon" aria-hidden="true">💳</div>
+                  <div class="meta">
+                    <strong>Pagos</strong>
+                    <small>Tasas, boletas, planes de pago.</small>
+                  </div>
+                  <div class="arrow" aria-hidden="true">›</div>
+                </div>
+              </a>
+
+              <a class="card" href="#reclamos">
+                <div class="row">
+                  <div class="icon" aria-hidden="true">🛠️</div>
+                  <div class="meta">
+                    <strong>Reclamos</strong>
+                    <small>Luminaria, baches, poda, residuos.</small>
+                  </div>
+                  <div class="arrow" aria-hidden="true">›</div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <h3>Servicios por necesidad</h3>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="list">
+              <a class="item" href="#">
+                <span class="badge info">Salud</span>
+                <div>
+                  <h4>Centros de salud, guardias y turnos</h4>
+                  <p>Encontrá CAPS, especialidades, horarios y cómo sacar turno.</p>
+                </div>
+              </a>
+
+              <a class="item" href="#">
+                <span class="badge">Comercios</span>
+                <div>
+                  <h4>Habilitaciones y Bromatología</h4>
+                  <p>Requisitos, formularios y seguimiento de expedientes.</p>
+                </div>
+              </a>
+
+              <a class="item" href="#">
+                <span class="badge">Movilidad</span>
+                <div>
+                  <h4>Licencias y tránsito</h4>
+                  <p>Renovación, primera vez, infracciones y consultas.</p>
+                </div>
+              </a>
+
+              <a class="item" href="#">
+                <span class="badge">Cultura</span>
+                <div>
+                  <h4>Agenda cultural y talleres</h4>
+                  <p>Actividades, espacios culturales e inscripciones.</p>
+                </div>
+              </a>
+
+              <a class="item" href="#">
+                <span class="badge">Ambiente</span>
+                <div>
+                  <h4>Residuos, reciclaje y puntos verdes</h4>
+                  <p>Días de recolección, eco-puntos y campañas.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <aside class="card" aria-label="Hoy en Morón">
+            <h3 style="margin:0 0 10px;">Hoy en Morón</h3>
+            <div class="list">
+              <div class="item">
+                <span class="badge hot">Corte</span>
+                <div>
+                  <h4>Corte programado en Av. X</h4>
+                  <p>De 9:00 a 13:00 por obras. Desvíos señalizados.</p>
+                </div>
+              </div>
+
+              <div class="item">
+                <span class="badge ok">Operativo</span>
+                <div>
+                  <h4>Operativo de salud barrial</h4>
+                  <p>Vacunación y controles en Plaza Y (10:00–14:00).</p>
+                </div>
+              </div>
+
+              <div class="item">
+                <span class="badge info">Aviso</span>
+                <div>
+                  <h4>Nuevo canal de WhatsApp</h4>
+                  <p>Recibí novedades de servicios y alertas.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <a class="chip primary" href="#" id="reclamos">Hacer un reclamo</a>
+              <a class="chip" href="#" style="margin-left:8px;">Ver avisos</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+<section class="section" id="noticias">
+  <div class="container">
+    <div class="news-wrap">
+      <div class="news-header">
+        <h3>Noticias</h3>
+        <a href="#">Ver todas</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-thumb"
+               style="background-image:url('https://www.moron.gob.ar/wp-content/uploads/2026/01/reservas-naturales.jpg')">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-tag">Ambiente</span>
+              <span class="news-date">5 Ene 2026</span>
+            </div>
+            <h4 class="news-title">
+              El verano se disfruta en las Reservas Naturales de Morón
+            </h4>
+            <p class="news-excerpt">
+              Actividades recreativas, senderos y propuestas para disfrutar al aire libre.
+            </p>
+            <a class="news-link" href="#">Leer más</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumb"
+               style="background-image:url('https://www.moron.gob.ar/wp-content/uploads/2026/01/obras-moron.jpg')">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-tag">Obras</span>
+              <span class="news-date">2 Ene 2026</span>
+            </div>
+            <h4 class="news-title">
+              Morón realizó importantes intervenciones para mejorar la infraestructura urbana
+            </h4>
+            <p class="news-excerpt">
+              Avanzan los trabajos en calles, veredas y espacios públicos del distrito.
+            </p>
+            <a class="news-link" href="#">Leer más</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumb"
+               style="background-image:url('https://www.moron.gob.ar/wp-content/uploads/2025/12/centro-comercial-haedo.jpg')">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-tag">Desarrollo Económico</span>
+              <span class="news-date">26 Dic 2025</span>
+            </div>
+            <h4 class="news-title">
+              Lucas Ghi recorrió las obras del nuevo centro comercial en Haedo
+            </h4>
+            <p class="news-excerpt">
+              El proyecto busca fortalecer la actividad económica y el empleo local.
+            </p>
+            <a class="news-link" href="#">Leer más</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <strong style="font-size:14px;">Municipio de Morón</strong>
+          <p class="muted">Acceso rápido a trámites, turnos, pagos y reclamos. Diseñado para que encuentres lo que buscás en menos de 30 segundos.</p>
+        </div>
+
+        <div>
+          <strong style="font-size:14px;">Contactos</strong>
+          <p class="muted" style="margin-top:8px;">
+            Atención al vecino: <a href="#">0800-XXX-XXXX</a><br/>
+            Emergencias: <a href="#">107</a><br/>
+            Email: <a href="#">contacto@moron.gob.ar</a>
+          </p>
+        </div>
+
+        <div>
+          <strong style="font-size:14px;">Ayuda</strong>
+          <p class="muted" style="margin-top:8px;">
+            <a href="#">Preguntas frecuentes</a><br/>
+            <a href="#">Accesibilidad</a><br/>
+            <a href="#">Mapa del sitio</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
