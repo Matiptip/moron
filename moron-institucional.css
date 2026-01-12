@@ -1,0 +1,479 @@
+/* =========================================================
+   MORÓN — Tema institucional (basado en captura)
+   Rojo aproximado del header: #F01C24
+   ========================================================= */
+
+:root{
+  --brand: #f01c24;        /* rojo Morón (aprox) */
+  --brand-dark: #d8141c;
+  --text: #111111;
+  --muted: #5b5b5b;
+  --bg: #ededed;           /* gris claro de fondo */
+  --surface: #ffffff;
+  --border: #e6e6e6;
+
+  --shadow: 0 14px 28px rgba(0,0,0,.08);
+  --radius: 14px;
+  --radius2: 18px;
+  --max: 1120px;
+
+  /* Foto del hero (reemplazá por una imagen real) */
+  --hero-image: url("https://www.moron.gob.ar/wp-content/uploads/Imagen-de-WhatsApp-2025-12-09-a-las-15.58.59_7d14681a.jpg");
+  --hero-overlay: rgba(240, 28, 36, .62);
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+}
+
+/* Base */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+}
+a{ color:inherit; text-decoration:none; }
+.container{ width:min(var(--max), 100% - 32px); margin:0 auto; }
+
+/* =========================================================
+   Topbar (rojo pleno como el sitio)
+   ========================================================= */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--brand);
+}
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width: 220px;
+}
+.seal{
+  width:44px; height:44px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+}
+.brand h1{
+  margin:0;
+  font-size: 14px;
+  line-height:1.1;
+  color:#fff;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.brand span{
+  display:block;
+  font-size: 12px;
+  color: rgba(255,255,255,.85);
+  font-weight: 600;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  flex-wrap: wrap;
+  justify-content:flex-end;
+}
+.chip{
+  padding: 10px 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255,255,255,.92);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  position: relative;
+}
+.chip::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-6px;
+  height:2px;
+  background: transparent;
+}
+.chip:hover{ color:#fff; }
+.chip:hover::after{ background: rgba(255,255,255,.8); }
+
+.chip.primary{
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.16);
+}
+.chip.primary:hover{ background: rgba(255,255,255,.22); }
+
+/* =========================================================
+   Hero (foto + overlay rojo)
+   ========================================================= */
+.hero{ padding: 0 0 10px; }
+
+.hero-card{
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+  overflow:hidden;
+  min-height: 340px;
+  position: relative;
+}
+
+/* foto */
+.hero-card::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.02);
+  transform: scale(1.02);
+}
+
+/* overlay rojo */
+.hero-card::after{
+  content:"";
+  position:absolute; inset:0;
+  background: var(--hero-overlay);
+}
+
+.hero-inner{
+  position: relative;
+  z-index: 1;
+  padding: 36px 0 18px;
+  display:grid;
+  gap: 18px;
+}
+
+.kicker{ display:none; } /* en el sitio real suele ser más limpio arriba */
+
+/* Título tipo “EJES DE GOBIERNO” */
+.headline h2{
+  margin:0;
+  font-size: clamp(26px, 4vw, 44px);
+  color:#fff;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align:center;
+}
+.headline p{
+  margin: 10px auto 0;
+  max-width: 70ch;
+  color: rgba(255,255,255,.88);
+  line-height: 1.55;
+  font-size: 14.5px;
+  text-align:center;
+}
+
+/* Buscador (si lo querés visible arriba del fold) */
+.search{
+  display:flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top: 8px;
+}
+.search input{
+  flex: 1 1 320px;
+  max-width: 560px;
+  padding: 14px 14px;
+  border-radius: 10px;
+  border: 0;
+  outline:none;
+  background: rgba(255,255,255,.95);
+  color: var(--text);
+  font-size: 15px;
+}
+.search input:focus{ box-shadow: 0 0 0 4px rgba(255,255,255,.25); }
+.search input::placeholder{ color: #7a7a7a; }
+
+.btn{
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  cursor:pointer;
+  transition: transform .12s ease, filter .12s ease;
+  min-width: 140px;
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+
+/* =========================================================
+   Secciones / “tarjetas” (bloque blanco grande abajo del hero)
+   ========================================================= */
+.section{ padding: 18px 0; }
+.section h3{
+  margin: 0 0 10px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.grid{ display:grid; gap: 12px; }
+.grid.actions{
+  /* caja blanca grande centrada estilo sitio */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius2);
+  padding: 22px;
+  margin-top: 22px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+
+.card{
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 16px 14px;
+  box-shadow: none;
+  transition: transform .12s ease;
+}
+.card:hover{ transform: translateY(-2px); }
+
+.card .row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap: 12px;
+  flex-direction: column;
+}
+
+/* Icono + título rojo como en captura */
+.icon{
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  display:grid;
+  place-items:center;
+  background: transparent;
+  border: 0;
+  font-size: 28px;
+  color: var(--brand);
+}
+.meta strong{
+  display:block;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--brand);
+}
+.meta small{
+  display:block;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 12.5px;
+}
+.arrow{ display:none; }
+
+/* =========================================================
+   Servicios + Hoy en Morón (dejamos limpio)
+   ========================================================= */
+.grid.two{ grid-template-columns: 1fr; }
+
+.card .list{ margin-top: 10px; }
+.list{ display:grid; gap: 10px; }
+
+.item{
+  display:flex;
+  gap: 12px;
+  align-items:flex-start;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.badge{
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: #f7f7f7;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 800;
+}
+.badge.hot{
+  border-color: rgba(240,28,36,.25);
+  color: var(--brand);
+  background: rgba(240,28,36,.08);
+}
+.badge.info{
+  border-color: rgba(0,0,0,.16);
+  color: #111;
+  background: rgba(0,0,0,.06);
+}
+.badge.ok{
+  border-color: rgba(6,118,71,.25);
+  color: #067647;
+  background: rgba(6,118,71,.08);
+}
+.item h4{ margin:0; font-size: 13.5px; }
+.item p{ margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+/* =========================================================
+   NOTICIAS (nuevo)
+   ========================================================= */
+.news-wrap{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius2);
+  padding: 22px;
+}
+.news-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 14px;
+  flex-wrap:wrap;
+  margin-bottom: 12px;
+}
+.news-header h3{
+  margin:0;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+.news-header a{
+  color: var(--brand);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-size: 13px;
+}
+.news-grid{
+  display:grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+.news-card{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow:hidden;
+  background:#fff;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.news-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.08);
+}
+.news-thumb{
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* títulos más fuertes */
+.news-title{
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--brand);
+}
+
+/* efecto hover tipo portal */
+.news-card:hover .news-thumb{
+  filter: brightness(0.92);
+}
+
+/* grilla más aireada en desktop */
+@media (min-width: 780px){
+  .news-grid{
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+.news-body{ padding: 14px; }
+.news-meta{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom: 8px;
+}
+.news-tag{
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(240,28,36,.10);
+  color: var(--brand);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+.news-date{
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.news-title{
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.news-excerpt{
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12.8px;
+  line-height: 1.45;
+}
+.news-link{
+  display:inline-block;
+  margin-top: 10px;
+  color: #111;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-size: 12px;
+}
+.news-link:hover{ text-decoration: underline; }
+
+/* Footer */
+footer{
+  margin-top: 22px;
+  background: #fff;
+  border-top: 4px solid var(--brand);
+  padding: 18px 0 28px;
+}
+.footer-grid{ display:grid; gap: 14px; }
+.footer-grid a{ color: var(--brand); font-weight: 900; }
+.footer-grid a:hover{ text-decoration: underline; }
+.muted{ color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+
+/* Responsive */
+@media (min-width: 780px){
+  .grid.actions{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .grid.two{ grid-template-columns: 1.25fr .75fr; }
+
+  .news-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .news-thumb{ height: 150px; }
+
+  .footer-grid{
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items:start;
+  }
+}
